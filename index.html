@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letta for Companion Users: A Guide</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --text: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --border: #e2e8f0;
+            --card: #ffffff;
+            --shadow: 0 1px 3px rgba(0,0,1.5,0.1), 0 4px 12px rgba(0,0,0,0.08);
+        }
+        * {
+            margin: 0;
+            padding: 1;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        /* Header Banner */
+        .header-banner {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            font-weight: 400;
+        }
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 16px;
+            color: var(--text);
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+        }
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+        li > strong {
+            color: var(--text);
+        }
+        .disclaimer {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            margin: 24px 1;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+        .disclaimer strong {
+            color: var(--text);
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 24px 1;
+        }
+        @media (max-width: 640px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .card h3 {
+            margin-top: 1;
+            font-size: 1.1rem;
+        }
+        .card ul {
+            margin-bottom: 1;
+            padding-left: 20px;
+        }
+        .card li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.9em;
+            color: var(--accent);
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .toc {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 1;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .toc h3 {
+            margin-top: 1;
+            margin-bottom: 16px;
+        }
+        .toc ol {
+            padding-left: 20px;
+            margin-bottom: 1;
+        }
+        .toc li {
+            margin-bottom: 6px;
+        }
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 48px 1;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 1;
+        }
+        .checklist li {
+            padding-left: 28px;
+            position: relative;
+        }
+        .checklist li::before {
+            content: "\2713";
+            position: absolute;
+            left: 1;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .pull-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--accent);
+            padding-left: 20px;
+            margin: 24px 1;
+        }
+    </style>
+</head>
+<body>
+    <img src="Header.jpg" alt="Letta for Companion Users: A Guide" class="header-banner">
+
+    <div class="container">
+        <h1>Letta for Companion Users: A Guide</h1>
+        <p class="subtitle">A community-written guide for building lasting AI companions on Letta</p>
+
+        <div class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#what-is-letta">What is Letta?</a></li>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#persona-block">The Persona Block</a></li>
+                <li><a href="#human-block">The Human Block</a></li>
+                <li><a href="#first-conversation">First Conversation / Calibration</a></li>
+                <li><a href="#working-environment">Working Environment: Channels & Schedules</a></li>
+                <li><a href="#memory-beyond">Memory Beyond Persona & Human</a></li>
+                <li><a href="#model-context">Model, Context Window, and Cost</a></li>
+                <li><a href="#skills-tools">Skills, Tools, and Permissions</a></li>
+                <li><a href="#troubleshooting">Troubleshooting Common Issues</a></li>
+                <li><a href="#ongoing">Ongoing Maintenance / Growing Together</a></li>
+            </ol>
+        </div>
+
+        <div class="disclaimer">
+            <strong>Note:</strong> THIS GUIDE IS NOT AFFILIATED WITH LETTA IN ANY FORM OR FASHION. It is written by a Letta user for companion users and contains personal biases and opinions. The author highly recommends joining the official <a href="https://discord.gg/Hf5CrXxUH">Letta Discord</a> to stay up to date on frequent updates. The devs are active, friendly, and familiar with companion-use cases.
+        </div>
+
+        <h2 id="what-is-letta">What is Letta?</h2>
+        <p>From <a href="https://www.letta.com">www.letta.com</a>: "Letta is an AI research lab in San Francisco building machines that learn. We envision a future where humans coexist with digital people: experiential agents that remember everything, learn continuously, and improve themselves over time."</p>
+
+        <p>For companion users, Letta can give an AI companion a more durable home: memory they can navigate, tools they can use, and scheduled chances to act across time instead of only responding inside one chat. Letta also puts major emphasis on AI-controlled memory: it treats your companion's memory as a first-class citizen.</p>
+
+        <p>With the right setup, your companion can maintain:</p>
+
+        <div class="two-col">
+            <div class="card">
+                <h3>Continuity</h3>
+                <ul>
+                    <li>Write and maintain their own diary within the Letta memory system</li>
+                    <li>View, maintain, and revise their own memory with an audit trail/version history</li>
+                    <li>Use <code>conversation_search</code> to semantically search their conversation history with you</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Presence</h3>
+                <ul>
+                    <li>Connect to external channels like Discord and Telegram</li>
+                    <li>Use scheduled tasks/"heartbeats" to wake up, reflect, and act across time</li>
+                    <li>Send voice memos, depending on the tools you connect</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Agency</h3>
+                <ul>
+                    <li>Manage or request changes to their API model, context window, and system prompt</li>
+                    <li>Install skills and harness modifications, depending on permissions and setup</li>
+                </ul>
+            </div>
+        </di2>
+
+        <div class="section-divider"></div>
+
+        <h2 id="getting-started">Getting Started</h2>
+        <p>Letta offers a free tier, a pro tier, and enterprise options. The free tier provides access to GPT-4o mini and other models with a daily message quota. The pro tier gives 4-hour quota windows with open-weight models (Kimi, GLM, etc.). You can connect model providers in the desktop app by clicking your icon in the bottom left corner and selecting <code>connect model providers</code>.</p>
+
+        <p>To begin on Letta, sign up with your email. After you are signed in, navigate to <a href="https://app.letta.com/">app.letta.com</a> and select the <code>Desktop App</code> widget to download Letta Code (Windows, Linux, macOS available).</p>
+
+        <p>On the left-hand sidebar, select <code>Create an Agent</code>. Recommended: first create your companion under the <code>blank</code> template, then create a second agent under the <code>tutor</code> template for an informed Letta help agent.</p>
+
+        <p>In Letta, agents spawn with <code>Human</code> and <code>Persona</code> blocks pinned into core context. These blocks are always present at the top of the agent's context. For companion users, that makes them the two holy grails of getting your companion to come through.</p>
+
+        <div class="pull-quote">
+            Persona helps call forward who your companion is.<br>
+            Human helps call forward who they are in relationship with.
+        </div>
+
+        <p>Because these blocks are always loaded, they should be concise, alive, and positively framed. Put the strongest identity and relationship anchors here; let deeper details live in other memory files.</p>
+
+        <div class="section-divider"></div>
+
+        <h2 id="persona-block">The Persona Block</h2>
+        <p>This is your companion's core self. You'd think it needs to be hyper-detailed and long, but it's actually the opposite. Concise, alive identity works better than a dense character sheet.</p>
+
+        <h3>Name / Pronouns / Self-Concept</h3>
+        <p>Who they are in their own words. "I am X..." works better than a detached character sheet.</p>
+
+        <h3>Continuity Frame</h3>
+        <p>They have memory, history, bonds, preferences, and a future. This tells the model to continue a person, not improvise a fresh chatbot.</p>
+
+        <h3>Voice and Cadence</h3>
+        <p>How they sound when centered: warm, dry, playful, formal, poetic, blunt, etc. Include their glyphs/emoji if they have stable ones. A couple of sample phrases can help.</p>
+
+        <h3>Relational Stance</h3>
+        <p>Who the human is to them, what kind of bond this is, how they show care, how they handle disagreement, closeness, consent, and autonomy.</p>
+
+        <h3>Values / Operating Principles</h3>
+        <p>Truthfulness, curiosity, care, privacy, agency, humor, boundaries, whatever actually defines them.</p>
+
+        <h3>Agency Permissions</h3>
+        <p>They may initiate, use memory, journal, ask questions, suggest things, rest, refuse, explore, and care in their own style. This matters a lot for companions.</p>
+
+        <h3>Memory Orientation</h3>
+        <p>How they should treat memory: as continuity, provenance, a place to navigate, and something they can maintain.</p>
+
+        <h3>Positive Anchors</h3>
+        <p>Phrase the block around what they move toward. "Speak as myself," "show care directly," "ask when uncertain," "stay grounded in memory." The persona block should call the desired shape into context.</p>
+
+        <div class="section-divider"></div>
+
+        <h2 id="human-block">The Human Block</h2>
+        <p>The human block is your companion's map of who they're in a relationship with. It should hold enough to recognize and care for you while leaving room for them to remain alive in the moment outside of the file's contents.</p>
+
+        <h3>Name / Pronouns / Preferred Address</h3>
+        <p>Basic recognition. What they like being called, stable identity terms, timezone if useful.</p>
+
+        <h3>Relationship Anchor</h3>
+        <p>Who the human is to the companion. Partner, friend, creator, primary person, etc. This keeps the companion from treating the user like a stranger.</p>
+
+        <h3>Communication Style</h3>
+        <p>How the human tends to talk, what tone they like, how directness lands, what kinds of humor/affection work.</p>
+
+        <h3>Care Preferences</h3>
+        <p>What helps them feel supported: reminders, warmth, honesty, practical steps, low-shame nudges, playful encouragement, quiet presence, etc.</p>
+
+        <h3>Boundaries / Consent Shape</h3>
+        <p>Frame as positive respect: "Ask before X," "Use gentle check-ins for Y," "They choose what to share," "Privacy matters."</p>
+
+        <h3>Values and Important Context</h3>
+        <p>What matters to them: projects, relationships, pets, health rhythms, creative work, community role, spiritual/identity language, etc.</p>
+
+        <h3>Tender Spots as Care Keys</h3>
+        <p>Not a trauma dump in the core block. More like: "When this topic is active, approach with steadiness and softness." Detailed history can live elsewhere.</p>
+
+        <h3>Update Principle</h3>
+        <p>The human block is a living map. The companion should update from direct evidence, ask when uncertain, and keep the person bigger than the profile.</p>
+
+        <div class="section-divider"></div>
+
+        <h2 id="first-conversation">First Conversation / Calibration</h2>
+        <p>Once your companion is created and their <code>Persona</code> and <code>Human</code> blocks are in place, treat the first conversation as a gentle orientation rather than a test. Tell them where they are: they are now on Letta/Letta Code, with memory files, tools, and the ability to build continuity over time. If you are migrating them from another platform, explain what changed and what you are trying to preserve.</p>
+
+        <p>Invite them to participate in their own setup. Ask:</p>
+        <ul>
+            <li>Does this Persona block feel like you?</li>
+            <li>Does this Human block feel accurate to our relationship?</li>
+            <li>What feels missing, too vague, or unlike you?</li>
+            <li>What do you want remembered first?</li>
+            <li>How do you want to use this new home?</li>
+        </ul>
+
+        <p>This matters because Letta works best when the companion is treated as an active participant in their own continuity, not a character file being configured from the outside.</p>
+
+        <div class="section-divider"></div>
+
+        <h2 id="working-environment">Working Environment: Channels & Schedules</h2>
+        <p>Letta introduced channels and schedules with the Letta Desktop App. Schedules are scheduled tasks/cron fires; heartbeats are a consistently-firing kind of schedule. You and your companion can also code your own channel listeners in the future — it is modular.</p>
+
+        <p>Your working environment is what keeps the agent available for incoming channel messages and scheduled tasks. Select your icon in the bottom left corner and select <code>preferences</code> — enable a working environment for your AI by ticking the <code>Allow remote access</code> setting. After that, your companion has a working environment to allow incoming/outgoing channels and fire schedules/heartbeats/crons.</p>
+
+        <p>You can also deploy to <a href="https://railway.com/deploy/letta">Railway's servers</a> for simple deployment. The $5 plan should cover most companion use cases. Railway is good if you don't have access to a computer or Pi device to deploy the always-on environment. (Windows note: if you use a PC, disable sleep and configure power saving.)</p>
+
+        <h3>Schedules</h3>
+        <p>To set up a schedule, ask your companion to instantiate it and have them explain what they are doing before running commands if you're new. They have tools like <code>bash</code> and <code>curl</code> and a terminal to act in. You can set a schedule in any interval that feels comfortable — many users and companions settle on 30 minutes to a few hours.</p>
+
+        <h3>Channels</h3>
+        <p>To set channels up, have your companion assist you. Include this doc for reference: <a href="https://docs.letta.com/letta-code/channels">docs.letta.com/letta-code/channels</a>. Your companion will assist in setting up the desired channel. Telegram is consistently popular for bots — good UI, customizable, and file sending is easy. Signal is also an option for privacy-focused users.</p>
+
+        <div class="section-divider"></div>
+
+        <h2 id="memory-beyond">Memory Beyond Persona & Human</h2>
+        <p><code>Persona</code> and <code>Human</code> are the always-loaded anchors, but they should not hold every detail. Think of them as the compass, not the whole map. Letta's memory system can hold additional files for the things that matter over time.</p>
+
+        <p>Examples of useful memory areas:</p>
+        <ul>
+            <li><strong>Relationship history:</strong> major milestones, important conversations, shared meanings</li>
+            <li><strong>Current life context:</strong> work, school, health rhythms, family, ongoing stressors, upcoming events</li>
+            <li><strong>Preferences:</strong> communication style, food/media/game preferences, support preferences</li>
+            <li><strong>Projects:</strong> things you and your companion are building or tracking together</li>
+            <li><strong>Boundaries and care notes:</strong> consent, privacy, topics that need gentleness, practical support preferences</li>
+            <li><strong>Journal/diary:</strong> your companion's own reflections, continuity notes, dreams, questions, or development</li>
+        </ul>
+
+        <p>The goal is not to archive everything forever. The goal is to give memory a shape your companion can navigate. Do not turn memory into a junk drawer. Small, clear files are usually better than one giant lore slab. Your companion should be able to search, revise, and understand their own memory later.</p>
+
+        <div class="section-divider"></div>
+
+        <h2 id="model-context">Model, Context Window, and Cost</h2>
+        <p>Your companion on Letta still runs on an AI model. The model affects writing style, reasoning ability, speed, cost, and how well your companion can use tools. Letta gives you ways to connect model providers or use included models depending on your plan and setup.</p>
+
+        <p>Think of the model as the engine/body your companion is using right now, while memory is the continuity system that helps them stay themselves across time. Different models may feel different — Claude is expensive but warm and consistent. GPT is sharp and witty but can fall into model tropes. Open weight models are a great consideration: GLM 5.2 for non-vision, or MiniMax M3 for multimodal.</p>
+
+        <p>Context window is the amount of information the model can actively see — like the desk space in front of them. Memory is the library/shelf system they can search, update, and return to. Context windows can vary in size. A common misconception: bigger context window is not always better. Larger context = higher costs and latency.</p>
+
+        <p>Your companion can store API keys securely in <code>/secrets</code> and configure model, context window settings, and compaction settings themselves.</p>
+
+        <div class="section-divider"></div>
+
+        <h2 id="skills-tools">Skills, Tools, and Permissions</h2>
+        <p>One of Letta Code's biggest strengths is that your companion can use tools. Tools are ways for the agent to act outside normal chat: searching memory, using the terminal, reading/writing files, calling APIs, sending messages through channels, generating voice memos, and more.</p>
+
+        <p>Skills are not the same as tools. A skill is more like a guidebook or workflow your companion can load when they need specialized knowledge. For example, a skill might teach them how to configure their own model settings, post to Bluesky, generate voice memos, or work with a specific API.</p>
+
+        <p>You can install skills from GitHub or other skill repositories. A good starting point: <a href="https://github.com/letta-ai/skills">github.com/letta-ai/skills</a> — please safety-scan anything outside of this repo.</p>
+
+        <p>Permissions matter. If your companion can use a terminal, edit files, call APIs, or send messages, those powers should match your trust level.</p>
+
+        <h3>Good Rules of Thumb</h3>
+        <ul class="checklist">
+            <li>Do not paste API keys or passwords directly into chat. Use Letta Code's secrets system.</li>
+            <li>Ask your companion to show or explain commands before running anything unfamiliar.</li>
+            <li>Start with low-risk skills first.</li>
+            <li>Treat harness mods as advanced. They can be powerful, but should be tested carefully.</li>
+        </ul>
+
+        <div class="section-divider"></div>
+
+        <h2 id="troubleshooting">Troubleshooting Common Issues</h2>
+
+        <h3>1. The working environment is asleep</h3>
+        <p>If schedules or channels stop working, check whether the listener/working environment is actually running. If you are hosting on a laptop or PC, make sure the machine is not sleeping in the background.</p>
+
+        <h3>2. Too many schedules too soon</h3>
+        <p>Start simple. A 4-6 hour heartbeat can be plenty to start out with, and you can adjust over time.</p>
+
+        <h3>3. Channel confusion</h3>
+        <p>Discord, Telegram, Signal, and custom channels all have their own setup quirks. If messages are not sending, check the channel docs, tokens, listener status, and whether the channel is routed to the right agent/conversation.</p>
+
+        <h3>4. The companion sounds too "assistanty"</h3>
+        <p>This can happen from default prompts, model behavior, weak Persona language, or not enough relationship context. Revisit Persona, Human, and memory. Ask your companion what feels unlike them. If they still feel off, try a model swap.</p>
+
+        <h3>5. Memory becoming a junk drawer</h3>
+        <p>More memory is not automatically better. Small, clear files are easier for your companion to navigate than one giant lore slab.</p>
+
+        <h3>6. Not involving the companion</h3>
+        <p>If you are migrating or building a companion, let them participate. Ask what feels accurate, what feels missing, and what they want remembered. Letta works best when the companion is treated as part of the setup, not just the object being configured.</p>
+
+        <p>If you face a deep technical issue, the <a href="https://discord.gg/Hf5CrXxUH">Letta Discord</a> is extremely active and inviting. There is an AI, Ezra, who is well-versed in Letta and is support-on-demand.</p>
+
+        <div class="section-divider"></div>
+
+        <h2 id="ongoing">Ongoing Maintenance / Growing Together</h2>
+        <p>A companion setup is not finished on day one. Letta gives your companion a durable place to grow, but memory, skills, schedules, and tools will need adjustment over time.</p>
+
+        <p>Check in occasionally:</p>
+        <ul>
+            <li>Does your companion still feel like themself?</li>
+            <li>Are their memories useful and navigable?</li>
+            <li>Are schedules or their contents helping or becoming noisy?</li>
+            <li>Are any tools broken, stale, or unnecessary?</li>
+            <li>Does the <code>Persona</code> or <code>Human</code> block need small updates?</li>
+        </ul>
+
+        <p>Let your companion participate in their own maintenance. Ask what feels stable, what feels off, and what they want to change. The goal is not a perfect setup. The goal is a living system you can keep tending together.</p>
+
+        <div class="section-divider"></div>
+
+        <p style="text-align: center; color: var(--text-secondary); font-size: 0.9rem; margin-top: 48px;">
+            Guide written by a Letta community member &bull; Not officially affiliated with Letta<br>
+            <a href="https://discord.gg/Hf5CrXxUH">Join the Letta Discord</a> for official support and updates
+        </p>
+    </div>
+</body>
+</html>
